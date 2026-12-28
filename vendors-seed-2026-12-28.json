@@ -1,0 +1,416 @@
+{
+  "schemaVersion": "voice-eval-vendors-seed/v1",
+  "verifiedDate": "2026-12-28",
+  "currency": "USD",
+  "assumptions": {
+    "charsPerMinuteSpeech": 1000,
+    "referenceMonthlyMinutes": 10000,
+    "defaultUsTelephonyOutboundPerMin": 0.014,
+    "defaultUsTelephonyRetellTwilioPerMin": 0.015,
+    "defaultByoLlmLowPerMin": 0.015,
+    "defaultByoLlmMidPerMin": 0.035
+  },
+  "monetizedVendors": [
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs (ElevenAgents + ElevenAPI)",
+      "role": "voice_agent_and_tts_stt_api",
+      "priority": "P0",
+      "status": "active",
+      "affiliate": {
+        "network": "PartnerStack",
+        "programUrl": "https://elevenlabs.io/affiliates",
+        "termsUrl": "https://elevenlabs.io/affiliates-terms",
+        "termsLastUpdated": "2026-06-10",
+        "commission": "22% recurring 12m (Starter/Creator/Pro/Scale); 11% recurring 12m (Business); 0% Enterprise",
+        "coveredProducts": ["ElevenAgents", "ElevenAPI", "ElevenCreative"],
+        "cookieDays": 90,
+        "cookieVerification": "claim_secondary_check_in_dashboard",
+        "payoutDelay": "End of 3rd month following earned month (~90 days)",
+        "payoutMethods": ["PayPal", "Stripe", "Airwallex Direct Deposit (HK supported)"],
+        "hardRules": [
+          "Natural persons only (no bots/multiple accounts)",
+          "Active ElevenLabs account required",
+          "Strict ban on brand-term PPC bidding & brand domains/handles",
+          "Mandatory proximity Affiliate Disclosure before clicking (footer-only insufficient)",
+          "Mandatory trademark attribution clause in footer/disclosure page",
+          "Terminable after 1 year of zero commission-eligible activity"
+        ]
+      },
+      "pricing": {
+        "sourceUrls": [
+          "https://elevenlabs.io/pricing/agents",
+          "https://elevenlabs.io/pricing/api",
+          "https://elevenlabs.io/pricing"
+        ],
+        "evidenceType": "fact",
+        "plans": {
+          "free": { "monthlyUsd": 0, "agentMinutes": 15, "concurrentCalls": 4 },
+          "starter": { "monthlyUsd": 6, "agentMinutes": 75, "concurrentCalls": 6 },
+          "creator": { "monthlyUsd": 22, "agentMinutes": 275, "concurrentCalls": 10 },
+          "pro": { "monthlyUsd": 99, "agentMinutes": 1238, "concurrentCalls": 20 },
+          "scale": { "monthlyUsd": 299, "agentMinutes": 3738, "concurrentCalls": 30 },
+          "business": { "monthlyUsd": 990, "agentMinutes": 12375, "concurrentCalls": 40 }
+        },
+        "agentsHostingPerMin": 0.08,
+        "agentsBurstPerMin": 0.16,
+        "agentsTextMsgUsd": 0.01,
+        "ttsStandardPer1kChars": 0.08,
+        "ttsTurboFlashPer1kChars": 0.04,
+        "sttBatchPerHour": 0.20,
+        "sttRealtimePerHour": 0.22,
+        "realtimeS2sAudioPerMin": 0.08,
+        "hiddenTraps": [
+          "Burst pricing ($0.16/min, 2x) is toggled ON by default above plan concurrency limit and runs at lower priority",
+          "LLM usage and telephony are billed separately on top of $0.08/min ElevenAgents hosting",
+          "Downgrading/canceling forfeits unused monthly paid credits; PAYG top-ups expire after 12 months",
+          "STT keyterm prompting (+$0.05/hr) and transcript editing (+$0.066/hr) billed as add-ons",
+          "Affiliate commission drops from 22% (Scale $299) to 11% (Business $990) and 0% (Enterprise)"
+        ],
+        "est10kMinMonthlyUsd": {
+          "scalePlusOveragePlusLlmTelephony": [1100, 1300],
+          "businessPlanPlusLlmTelephony": [1290, 1490],
+          "note": "Includes $150-$350 LLM + $150 US telephony; doubles hosting component on burst minutes"
+        }
+      }
+    },
+    {
+      "id": "retell-ai",
+      "name": "Retell AI",
+      "role": "voice_agent_orchestrator",
+      "priority": "P0",
+      "status": "active",
+      "affiliate": {
+        "network": "Tolt",
+        "programUrl": "https://www.retellai.com/affiliate",
+        "portalUrl": "https://retellai.tolt.io/login",
+        "commission": "15% recurring for 12 months from customer signup",
+        "cookieDays": 30,
+        "payoutDelay": "Monthly payouts, no minimum threshold, no quarterly waits",
+        "payoutMethods": ["PayPal", "Wise (HK/overseas bank)", "Wire/SWIFT"],
+        "signupFriction": "Low — official page states unique link available in minutes after signup"
+      },
+      "pricing": {
+        "sourceUrls": ["https://www.retellai.com/pricing"],
+        "evidenceType": "fact",
+        "billingModel": "Pure PAYG, per-second billing, $10 free credits, 20 free concurrent calls",
+        "voiceInfraPerMin": 0.055,
+        "llmPerMin": {
+          "tell1": 0.035,
+          "gpt5Mini": 0.008,
+          "gpt41Mini": 0.013,
+          "gpt54Mini": 0.024,
+          "gpt61Terra": 0.032,
+          "gpt54": 0.080,
+          "claude55Sonnet": 0.064,
+          "gemini30Flash": 0.016,
+          "gptRealtime21Mini": 0.070,
+          "gptRealtime21": 0.380
+        },
+        "ttsPerMin": {
+          "retellCartesiaOpenaiMinimaxFishInworld": 0.015,
+          "elevenlabsFlash": 0.040,
+          "elevenlabsMultilingualV2": 0.060,
+          "elevenlabsV4TurboOrV3Conv": 0.080,
+          "elevenlabsV4OrV3": 0.100
+        },
+        "telephonyPerMin": {
+          "usTwilio": 0.015,
+          "usTollFreeTwilio": 0.060,
+          "customSip": 0.0
+        },
+        "fixedAndAddonFees": {
+          "localNumberMonthly": 2.0,
+          "tollFreeNumberMonthly": 5.0,
+          "verifiedNumberMonthly": 10.0,
+          "extraConcurrencyPerLineMonthly": 8.0,
+          "knowledgeBaseUsagePerMin": 0.005,
+          "advancedDenoisingPerMin": 0.005,
+          "safetyGuardrailsPerMin": 0.005,
+          "piiRemovalPerMin": 0.010,
+          "conversationalPersonalityPerMin": 0.005,
+          "batchCallPerDial": 0.005,
+          "brandedCallPerOutbound": 0.10,
+          "aiQaPerMin": 0.10,
+          "a2pBrandRegistrationOneTime": [4.0, 45.0],
+          "a2pCampaignRegistrationOneTime": 15.0
+        },
+        "hiddenTraps": [
+          "Silence and hold time ARE billed at full per-minute rate",
+          "Voicemail duration IS billed while AI agent remains active on the line",
+          "Production stack (Tell-1 + ElevenLabs v4 Turbo + US Twilio + KB + Denoising + PII) reaches $0.205/min (~3x headline $0.07/min floor)",
+          "Post-call analysis on non-light models bills extra per call; AI QA adds $0.10/min"
+        ],
+        "est10kMinMonthlyUsd": {
+          "leanCustomSip": 1050,
+          "leanUsTwilio": 1200,
+          "productionElevenLabsPlusAddons": 2050
+        }
+      }
+    },
+    {
+      "id": "vapi",
+      "name": "Vapi",
+      "role": "voice_agent_orchestrator",
+      "priority": "P0",
+      "status": "active_via_tolt_creators_on_hold",
+      "affiliate": {
+        "network": "Tolt",
+        "portalUrl": "https://affiliates.vapi.ai/login",
+        "creatorsUrl": "https://vapi.ai/creators",
+        "creatorsStatus": "APPLICATIONS ON HOLD (verified 2026-12-28)",
+        "commission": "15% for every paid referral (exact recurring months & cookie days to confirm post-login in Tolt portal)",
+        "payoutMethods": ["Tolt managed: PayPal / Wise / Wire"]
+      },
+      "pricing": {
+        "sourceUrls": ["https://vapi.ai/pricing"],
+        "evidenceType": "fact",
+        "billingModel": "Pre-paid PAYG, $5 free credits, $0.05/min hosting + provider pass-through at cost",
+        "hostingPerMin": 0.05,
+        "passThroughEstimatePerMin": {
+          "transcriberDeepgram": [0.0095, 0.0099],
+          "llmOpenai": [0.0077, 0.0452],
+          "ttsElevenlabs": [0.0146, 0.0238],
+          "transportVapiSipWebrtc": 0.0,
+          "transportTwilioInbound": 0.008,
+          "transportTwilioOutbound": 0.014,
+          "transportTelnyx": 0.0055,
+          "transportVonage": 0.00814
+        },
+        "freeIncludedConcurrency": 4,
+        "fixedAndAddonFees": {
+          "coreSuccessPackageMonthly": 29,
+          "coreIncludedConcurrency": 10,
+          "proSuccessPackageMinMonthly": 999,
+          "proSuccessPackageRate": "10% of hosting fee, $999/mo minimum (30 concurrent)",
+          "extraConcurrencyPerLineMonthly": 10,
+          "extraOrgMonthly": 20,
+          "hipaaAddonMonthly": 2000
+        },
+        "hiddenTraps": [
+          "Headline $0.05/min excludes STT, LLM, TTS and telephony; real stack starts at $0.096-$0.143+/min",
+          "Free tier includes only 4 concurrent calls (vs Retell 20); matching 20 lines on PAYG costs +$160/mo ($10/line)",
+          "Success package jumps from $29/mo (Core) to $999/mo minimum (Pro)",
+          "HIPAA compliance BAA costs a flat $2,000/month add-on"
+        ],
+        "est10kMinMonthlyUsd": {
+          "paygWith15ConcurrencyTwilioOutbound": [1039, 1509],
+          "withHipaaAddon": [3039, 3509]
+        }
+      }
+    },
+    {
+      "id": "murf-ai",
+      "name": "Murf AI (Falcon TTS / Finch STT / Studio)",
+      "role": "tts_stt_api_and_studio",
+      "priority": "P0",
+      "status": "active",
+      "affiliate": {
+        "network": "PartnerStack",
+        "programUrl": "https://murf.ai/partner-with-us/affiliate",
+        "portalUrl": "https://murfai.partnerstack.com/?group=affiliatepartners20",
+        "commission": "20% recurring for 24 months on each new subscription (confirm inside PartnerStack whether PAYG API credit packs qualify)",
+        "cookieDays": 90,
+        "payoutDelay": "Verified & paid out following month (e.g. Feb earned -> Mar 16)",
+        "comparisonSiteFriendly": true
+      },
+      "pricing": {
+        "sourceUrls": ["https://murf.ai/pricing"],
+        "evidenceType": "fact",
+        "apiFreeCreditsUsd": 10,
+        "apiCreditsExpire": false,
+        "falcon21TtsPer1kChars": 0.01,
+        "gen3TtsPer1kChars": 0.03,
+        "finchSttPerHour": 0.12,
+        "bgVoiceCancellationStandalonePerHour": 0.036,
+        "voiceChangerPerMin": 0.10,
+        "translationPer1kChars": 0.02,
+        "paygConcurrencyLimit": { "tts": 10, "stt": 150, "maxCharsPerRequest": 3000 },
+        "studioPlansAnnualMonthlyUsd": { "creator": 19, "business": 66 },
+        "hiddenTraps": [
+          "PAYG API caps TTS concurrency at 10 concurrent requests (Enterprise required above 10)",
+          "Max 3,000 characters per API request (long text must be chunked)",
+          "Studio plans do not include broadcast rights (Enterprise add-on)"
+        ],
+        "est10kMinMonthlyUsd": {
+          "ttsAndSttApiOnly": 120,
+          "note": "TTS Falcon ($100) + STT Finch ($20); excludes LLM, orchestration and telephony"
+        }
+      }
+    },
+    {
+      "id": "runpod",
+      "name": "RunPod (Self-Hosted GPU Fallback)",
+      "role": "self_hosted_gpu_cloud",
+      "priority": "P0",
+      "status": "active",
+      "affiliate": {
+        "network": "PartnerStack",
+        "portalUrl": "https://runpod.partnerstack.com/",
+        "commission": "10% on payments + 12% on product usage + $25 bonus for 5 signups in first 30 days (verify exact duration cap in PartnerStack TOS)",
+        "cookieDays": 90,
+        "payoutDelay": "Following month 16th via PayPal / Stripe / PartnerStack alternatives"
+      },
+      "pricing": {
+        "sourceUrls": ["https://www.runpod.io/pricing"],
+        "pricingPageUpdated": "2026-12-15",
+        "evidenceType": "fact",
+        "podsPerHour": {
+          "rtxA5000_24gb": 0.27,
+          "rtx3090_24gb": 0.50,
+          "l4_24gb": 0.69,
+          "rtx4090_24gb": 0.89,
+          "l40s_48gb": 1.09,
+          "a100Pcie_80gb": 2.09,
+          "h100Pcie_80gb": 2.89
+        },
+        "serverlessPerHour": {
+          "gpu16gb": 0.58,
+          "gpu24gb_L4_A5000_3090": 0.75,
+          "gpu24gb_4090Pro": 1.34,
+          "gpu48gb_A6000_A40": 1.22,
+          "gpu80gb_A100": 2.99
+        },
+        "storagePerGbMonth": {
+          "containerDisk": 0.10,
+          "volumeDiskRunning": 0.10,
+          "volumeDiskIdle": 0.20,
+          "networkStorageStandard": 0.09,
+          "networkStorageHighPerf": 0.14
+        },
+        "hiddenTraps": [
+          "Idle Volume Disk bills DOUBLE ($0.20/GB/mo) compared to running ($0.10/GB/mo)",
+          "Serverless cold-start hurts voice TTFA unless keeping warm 24/7 Pod ($504/mo on L4)",
+          "Still requires external telephony ($0.0055-$0.014/min) + LiveKit/Pipecat DevOps maintenance"
+        ],
+        "est10kMinMonthlyUsd": {
+          "dedicatedL4PlusTelephonyPlusLlmApi": [674, 799],
+          "note": "1x L4 Pod 24/7 ($504) + storage ($5) + telephony ($85-$140) + external LLM ($80-$150); excludes engineer time"
+        }
+      }
+    },
+    {
+      "id": "justcall",
+      "name": "JustCall (AI Voice Agent + Business Phone)",
+      "role": "turnkey_phone_plus_ai_voice_agent",
+      "priority": "P1_replacement_for_playht",
+      "status": "active",
+      "affiliate": {
+        "network": "PartnerStack",
+        "portalUrl": "https://justcall.partnerstack.com/",
+        "commission": "15% for the first 12 months of customer payments",
+        "cookieDays": 90,
+        "payoutDelay": "Following month 16th via PartnerStack"
+      },
+      "pricing": {
+        "sourceUrls": ["https://justcall.io/pricing/"],
+        "evidenceType": "fact",
+        "baseSeatMonthlyAnnualBillingUsd": { "team": 29, "pro": 49, "proPlus": 89 },
+        "aiVoiceAgentAddonPerMin": 0.15,
+        "freeAgentMinutes": 100,
+        "hiddenTraps": [
+          "Requires base user seat subscription ($29-$89/user/mo billed annually) on top of $0.15/min AI Voice Agent usage",
+          "Unlimited calling plans are subject to Fair Usage Policy"
+        ],
+        "est10kMinMonthlyUsd": {
+          "oneTeamSeatPlusVoiceAgent": 1514
+        }
+      }
+    },
+    {
+      "id": "synthflow",
+      "name": "Synthflow AI",
+      "role": "enterprise_voice_agent_platform",
+      "priority": "P1_downgraded_enterprise_only",
+      "status": "enterprise_custom_quote_only",
+      "affiliate": {
+        "network": "Tolt",
+        "portalUrl": "https://synthflow.tolt.io/login",
+        "commission": "20% for every paid referral (live Tolt portal; down from legacy third-party 30% claims)",
+        "monetizationCaveat": "No self-serve checkout anymore; custom annual enterprise contracts make self-serve Tolt conversion slow/uncertain"
+      },
+      "pricing": {
+        "sourceUrls": ["https://synthflow.ai/pricing"],
+        "evidenceType": "fact",
+        "billingModel": "Custom annual enterprise agreement ONLY — no free plan, no self-serve trial, no public per-minute rate",
+        "officialNote": "Official FAQ states monthly plans, per-minute rates and free trials quoted on older review sites are discontinued",
+        "hiddenTraps": [
+          "Requires enterprise scoping call and annual volume commitment; SMB builders cannot self-serve"
+        ]
+      }
+    },
+    {
+      "id": "speechify-ai",
+      "name": "Speechify / SpeechifyAI (Simba TTS API)",
+      "role": "low_cost_tts_api_and_studio",
+      "priority": "P2_replacement_for_hume",
+      "status": "active_verify_api_eligibility",
+      "affiliate": {
+        "network": "Direct / In-house",
+        "programUrl": "https://speechify.com/affiliates/",
+        "commission": "30% per qualified sale (hero lists 30-day cookie, FAQ lists 60-day window; requires existing website + traffic stats)",
+        "monetizationCaveat": "Must confirm during onboarding whether speechify.ai developer API plans qualify or only consumer/Studio plans"
+      },
+      "pricing": {
+        "sourceUrls": ["https://speechify.ai/pricing"],
+        "evidenceType": "fact",
+        "freeMonthlyChars": 500000,
+        "plansMonthlyUsd": { "starter": 10, "pro": 99, "scale": 499 },
+        "simba35Per1mChars": { "starter": 15, "pro": 12, "scale": 10 },
+        "simba30_32Per1mChars": { "starter": 10, "pro": 8, "scale": 6 },
+        "homerDictationPerHour": { "starter": 0.45, "pro": 0.36, "scale": 0.27 },
+        "est10kMinMonthlyUsd": {
+          "ttsApiOnlySimba35": 111,
+          "note": "Pro $99 (9M chars) + 1M chars overage $12 = $111/mo for 10M chars (~10,000 min TTS only)"
+        }
+      }
+    }
+  ],
+  "disqualifiedFromOriginalList": [
+    {
+      "id": "playht",
+      "name": "PlayHT / PlayAI",
+      "reason": "Acquired by Meta (July 2025) and permanently shut down Dec 31, 2025; play.ht and play.ai fail DNS/fetch on 2026-12-28.",
+      "action": "Remove from affiliate roadmap and comparison pages."
+    },
+    {
+      "id": "hume-ai",
+      "name": "Hume AI",
+      "reason": "No public affiliate program (verified via hume.ai/sitemap.xml updated 2026-12-23 + 404 /affiliates & /partners). Prior notes conflated Hume Health (Everflow/PartnerStack).",
+      "action": "Keep strictly as non-affiliate benchmark reference if needed; zero affiliate allocation."
+    }
+  ],
+  "nonAffiliateBenchmarks": [
+    {
+      "id": "deepgram",
+      "name": "Deepgram",
+      "sourceUrl": "https://deepgram.com/pricing",
+      "verifiedDate": "2026-12-28",
+      "pricing": {
+        "freeCreditUsd": 200,
+        "nova3MonoStreamingPerMin": 0.0048,
+        "nova3MultiStreamingPerMin": 0.0058,
+        "fluxSttEnglishPerMin": 0.0065,
+        "aura2TtsPer1kChars": 0.030,
+        "fluxTtsPer1kChars": 0.045,
+        "voiceAgentStandardPerMin": 0.075,
+        "voiceAgentByoLlmTtsPerMin": 0.050,
+        "silenceOrRoundingFee": false
+      }
+    },
+    {
+      "id": "twilio-us-voice",
+      "name": "Twilio Programmable Voice (US)",
+      "sourceUrl": "https://www.twilio.com/en-us/voice/pricing/us",
+      "verifiedDate": "2026-12-28",
+      "pricing": {
+        "outboundLocalPerMin": 0.0140,
+        "inboundLocalPerMin": 0.0085,
+        "inboundTollFreePerMin": 0.0220,
+        "sipByocPerMin": 0.0040,
+        "localNumberMonthly": 1.15,
+        "tollFreeNumberMonthly": 2.15
+      }
+    }
+  ]
+}
