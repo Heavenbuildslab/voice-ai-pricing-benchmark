@@ -42,34 +42,72 @@
           "Downgrading/canceling forfeits unused monthly paid credits; PAYG top-ups expire after 12 months",
           "STT keyterm prompting (+$0.05/hr) and transcript editing (+$0.066/hr) bill as add-ons"
         ],
+        "creatorTtsVerifiedDate": "2027-01-01",
+        "webCreditsPerChar": 1,
+        "apiStandardCreditsPerChar": 1,
+        "apiFlashCreditsPerChar": 0.5,
+        "creditRolloverMonths": 2,
+        "creditRolloverCapMultiplier": 3,
         "plans": {
           "free": {
             "monthlyUsd": 0,
+            "annualMonthlyUsd": 0,
+            "monthlyCredits": 10000,
+            "commercialLicense": false,
+            "ttsConcurrentRequests": 2,
             "agentMinutes": 15,
             "concurrentCalls": 4
           },
           "starter": {
             "monthlyUsd": 6,
+            "annualMonthlyUsd": 5,
+            "firstMonthPromoUsd": 1,
+            "firstMonthPromoEnds": "2027-01-12",
+            "monthlyCredits": 30000,
+            "commercialLicense": true,
+            "ttsConcurrentRequests": 3,
             "agentMinutes": 75,
             "concurrentCalls": 6
           },
           "creator": {
             "monthlyUsd": 22,
+            "annualMonthlyUsd": 18.33,
+            "firstMonthPromoUsd": 11,
+            "firstMonthPromoEnds": "2027-01-12",
+            "monthlyCredits": 121000,
+            "commercialLicense": true,
+            "ttsConcurrentRequests": 5,
+            "extraMinApproxUsd": 0.18,
             "agentMinutes": 275,
             "concurrentCalls": 10
           },
           "pro": {
             "monthlyUsd": 99,
+            "annualMonthlyUsd": 82.5,
+            "monthlyCredits": 600000,
+            "commercialLicense": true,
+            "ttsConcurrentRequests": 10,
+            "extraMinApproxUsd": 0.17,
             "agentMinutes": 1238,
             "concurrentCalls": 20
           },
           "scale": {
             "monthlyUsd": 299,
+            "annualMonthlyUsd": 249.17,
+            "monthlyCredits": 1800000,
+            "commercialLicense": true,
+            "ttsConcurrentRequests": 15,
+            "extraMinApproxUsd": 0.17,
             "agentMinutes": 3738,
             "concurrentCalls": 30
           },
           "business": {
             "monthlyUsd": 990,
+            "annualMonthlyUsd": 825,
+            "monthlyCredits": 6000000,
+            "commercialLicense": true,
+            "ttsConcurrentRequests": 25,
+            "extraMinApproxUsd": 0.17,
             "agentMinutes": 12375,
             "concurrentCalls": 40
           }

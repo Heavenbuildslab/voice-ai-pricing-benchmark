@@ -1,4 +1,4 @@
-# AI Voice Agent & Speech API Pricing Benchmark (2026)
+# AI Voice Agent & Speech API Pricing Benchmark (2027)
 
 Single-source, officially verified **public pricing dataset (`JSON`)** and 10,000-minute/month real bill benchmark maintained by **[VoiceAIEval.com](https://voiceaieval.com/)** (operated by **Heaven Builds Lab**, sister benchmark to [WebDataEval.com](https://webdataeval.com/)).
 
@@ -6,17 +6,23 @@ Single-source, officially verified **public pricing dataset (`JSON`)** and 10,00
 
 - **Live 10,000-Minute Pricing Index**: https://voiceaieval.com/
 - **Client-Side 5-Factor Voice AI Cost Calculator (`#hash` privacy)**: https://voiceaieval.com/calculators/voice-ai-cost/
-- **Head-to-Head Audits**:
-  - [Vapi vs Retell AI (2026)](https://voiceaieval.com/compare/vapi-vs-retell-ai/)
-  - [Retell AI Alternatives (2026)](https://voiceaieval.com/alternatives/retell-ai-alternatives/)
-  - [ElevenLabs API vs Murf vs Speechify (2026)](https://voiceaieval.com/compare/elevenlabs-api-vs-murf-vs-speechify/)
-  - [Synthflow Pricing Audit (2026)](https://voiceaieval.com/pricing/synthflow-pricing-2026/)
+- **Head-to-Head & Pricing Audits**:
+  - [Best AI Voice Generators (2027)](https://voiceaieval.com/best/ai-voice-generators/)
+  - [Best AI Receptionists (2027)](https://voiceaieval.com/best/ai-receptionists/)
+  - [ElevenLabs Pricing & Plan Finder (2027)](https://voiceaieval.com/pricing/elevenlabs/)
+  - [Retell AI Pricing & Stack Calculator (2027)](https://voiceaieval.com/pricing/retell-ai/)
+  - [Best ElevenLabs Alternatives (2027)](https://voiceaieval.com/alternatives/elevenlabs/)
+  - [Vapi Pricing Audit (2027)](https://voiceaieval.com/pricing/vapi/)
+  - [Vapi vs Retell AI (2027)](https://voiceaieval.com/compare/vapi-vs-retell-ai/)
+  - [Retell AI Alternatives (2027)](https://voiceaieval.com/alternatives/retell-ai-alternatives/)
+  - [ElevenLabs API vs Murf vs Speechify (2027)](https://voiceaieval.com/compare/elevenlabs-api-vs-murf-vs-speechify/)
+  - [Synthflow Pricing Audit (2027)](https://voiceaieval.com/pricing/synthflow/)
 - **Methodology & Disclosure**: https://voiceaieval.com/methodology/ · https://voiceaieval.com/disclosure/
 
 ## Verification & Dataset Fingerprint
 
 - **Latest Verification Date**: `2026-12-28`
-- **Public Projection SHA-256** (`vendors-seed-2026-12-28.json`): `ba3509d197acdf5c90bc46cac3b5bf476f8da7e4f7ca926d69085b20d190c687`
+- **Public Projection SHA-256** (`vendors-seed-2026-12-28.json`): `24f77bdbb7fb83b24cdcd7bb9fd47c9b9ba0305c8385984e7427c0cfecd5806f`
 - **Privacy / Sanitization**: Exported via a strict recursive public-field allowlist (`public-pricing-only/v2-recursive-allowlist`); internal operational/affiliate portal metadata and unknown fields are excluded.
 
 ## 1. Full-Stack Voice Agent Platforms — 10,000 Effective Min/Mo (US Outbound Telephony)
@@ -55,7 +61,7 @@ All totals below are generated directly from `site/src/lib/pricing-core.mjs` on 
 | **ElevenLabs API (Standard Multilingual + Realtime STT)** | $800.00 | $36.67 | **$836.67 (TTS + STT)** | Standard Multilingual TTS + Realtime STT (billed separately); unused monthly paid credits expire on downgrade/cancel. |
 | **Deepgram (Aura-2 TTS + Nova-3 STT · Ref)** | $300.00 | $48.00 | **$348.00 (TTS + STT)** | Non-affiliate benchmark; $200 free credit; TTS and STT billed separately; standalone STT audio-processing rates differ from Voice Agent WS billing. |
 
-## Discontinued Watchlist (2026)
+## Discontinued Watchlist (2027)
 
 - **PlayHT / PlayAI**: Acquired by Meta (July 2025) and permanently shut down on **December 31, 2025**. Removed from active recommendations.
 
